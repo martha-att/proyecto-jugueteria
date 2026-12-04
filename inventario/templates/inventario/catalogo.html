@@ -1,0 +1,36 @@
+{% extends 'inventario/base.html' %}
+{% block title %}Catálogo{% endblock %}
+
+{% block content %}
+<h2 class="mb-3 fw-bold">Catálogo de productos</h2>
+
+<form method="get" class="d-flex mb-4">
+    <input type="text" name="q" value="{{ query }}" class="form-control me-2" placeholder="Buscar por nombre, código de barras o categoría...">
+    <button type="submit" class="btn btn-dark">Buscar</button>
+</form>
+
+{% if productos %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for producto in productos %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 220px; object-fit: cover;">
+            {% else %}
+            <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 220px;">Sin imagen</div>
+            {% endif %}
+            <div class="card-body">
+                <span class="badge bg-secondary mb-2">{{ producto.categoria.nombre }}</span>
+                <h5 class="card-title fw-bold">{{ producto.nombre }}</h5>
+                <p class="card-text mb-1"><strong>Precio:</strong> ${{ producto.precio }}</p>
+                <p class="card-text mb-1"><strong>Stock:</strong> {{ producto.stock }}</p>
+                <p class="card-text text-muted small">Código: {{ producto.codigo_barras }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-secondary">No se encontraron productos.</div>
+{% endif %}
+{% endblock %}
